@@ -1,1 +1,171 @@
-Welcome to the Work-Application_Builder wiki!
+# Aperture — Application Preparation Platform
+
+> ℹ️ **Generated page.** This wiki mirrors `docs/` on the `main` branch of the repository. Edits made here are overwritten on the next publish — raise a pull request against `main` instead.
+
+
+**Codename:** Aperture
+**Working title:** Work-Application_Builder
+**Document class:** Enterprise Solution Definition (ESD) — **Rev B**
+**Status:** Conditionally signed off by all 18 discipline SMEs; approved for Architecture Review Board (ARB) and Security Review Board (SRB) intake
+**Date:** 2026-08-01
+
+---
+
+## What this repository contains
+
+This repository holds the complete, board-ready solution definition for **Aperture**, a native
+Apple-platform (iOS / iPadOS / macOS) application that helps applicants and administrators
+**prepare** immigration-related and government-agency applications — by collecting information,
+extracting data from documents, conducting AI-guided interviews, validating completeness, filling
+official agency forms, and generating a reviewable, exportable application package.
+
+> ### Governing constraint — read this first
+>
+> **Aperture is not a law firm and does not provide legal advice.** It does not assess eligibility,
+> predict outcomes, recommend which benefit to seek, or represent anyone before any agency. It is a
+> *scrivener-class* tool: it organizes information the user supplies, transcribes it onto the
+> official form the user (or their authorized legal representative) selected, and shows the user
+> what is missing. Every architectural, product, and AI decision in this repository is subordinate
+> to that constraint. See [§ 9 Responsible AI](09-Responsible-AI) and the
+> [Unauthorized Practice of Law firewall](06-Security-Architecture#68-the-upl-firewall-as-a-security-control).
+
+---
+
+## The single deliverable
+
+The complete deliverable is the **document set below, read in order**. Each part is
+self-contained enough to be handed to the owning function, and cross-linked so the whole reads as
+one program definition.
+
+| # | Document | Primary audience | Owner |
+|---|---|---|---|
+| 00 | [Design Authority Record](00-Design-Authority-Record) — who decided what, and every challenge raised and resolved | ARB, SRB, Exec | Principal Enterprise Architect |
+| 01 | [Executive Summary](01-Executive-Summary) | Board, Exec, Investors | Chief Product Officer |
+| 02 | [Product Requirements Document](02-Product-Requirements) — personas, stories, epics, acceptance criteria, MVP/P2/P3 scope | Product, Engineering, QA | Senior Product Manager |
+| 03 | [Solution Architecture](03-Solution-Architecture) — C4, logical/physical/integration/deployment, technology selection | ARB, Engineering | Principal Enterprise Architect |
+| 04 | [AI Agent Architecture](04-AI-Agent-Architecture) — the 23-agent framework, contracts, orchestration, failure and escalation | AI Team, ARB, Risk | AI Architect / Agentic AI Architect |
+| 05 | [Data Architecture](05-Data-Architecture) — canonical model, relational DDL, document model, metadata, retention | Data, Engineering, Privacy | Principal Data Architect |
+| 06 | [Security Architecture](06-Security-Architecture) — Zero Trust, STRIDE, attack paths, PIA | SRB, CISO, Risk | Principal Security Architect |
+| 07 | [API Architecture](07-API-Architecture) — endpoints, payloads, versioning, errors, idempotency | Engineering, Integration | Principal Integration Architect |
+| 08 | [UX Design](08-UX-Design) — IA, navigation, journeys, screen inventory and specifications | Design, Mobile Engineering | UX Architect |
+| 09 | [Responsible AI](09-Responsible-AI) — guardrails, explainability, confidence, bias, consent | Responsible AI Lead, Compliance | Responsible AI Lead |
+| 10 | [DevSecOps & Business Continuity](10-DevSecOps-and-Continuity) — CI/CD, IaC, test strategy, observability, BC/DR | Platform, SRE, QA | Lead DevSecOps Architect |
+| 11 | [Roadmap](11-Roadmap) — phasing, sequencing, staffing, cost model | Exec, PMO | Chief Product Officer |
+| 12 | [Risks & Gap Analysis](12-Risks-and-Gap-Analysis) — the adversarial review, register, and mitigations | Risk, Exec, ARB, SRB | Risk Officer |
+| 13 | [Version 2 Recommendations](13-V2-Recommendations) | Exec, Product Strategy | Chief Technology Officer |
+| 14 | [**SME Adversarial Review and Sign-Off**](14-SME-Review-and-Sign-Off) — the review of *this deliverable*: 41 findings, 10 blocking, and the signature block | ARB, SRB, Exec, Board | Chief Technology Officer |
+
+### Appendices
+
+| Ref | Contents |
+|---|---|
+| [Appendix A](Appendix-A-Backlog) | Full epic → feature → story backlog with story points |
+| [Appendix B](Appendix-B-Traceability) | Requirements traceability matrix (requirement → design → test → control) |
+| [Appendix C](Appendix-C-Glossary) | Glossary and controlled vocabulary |
+| [ADRs](ADR-Index) | Architecture Decision Records ADR-001 … ADR-012 |
+
+---
+
+## The five decisions that define this program
+
+Everything else follows from these. They were the contested points; the reasoning and the dissent
+are recorded in [00 — Design Authority Record](00-Design-Authority-Record).
+
+1. **Scrivener, not advisor.** The AI never selects a benefit category, never scores eligibility,
+   never estimates approval odds. Form selection is an act of the user or their credentialed
+   representative. A dedicated classifier gates *every* generative output for legal-advice leakage.
+   → [ADR-001](ADR-001-Scrivener-Boundary)
+
+2. **There is no e-filing.** No general-purpose third-party filing API exists for USCIS or the
+   Department of State. The workflow terminates in a **generated, validated, exportable package**
+   that the human files. Any roadmap item implying "we submit it for you" is descoped.
+   → [ADR-002](ADR-002-No-E-Filing)
+
+3. **We fill the government's PDF; we never redraw it.** Packages are produced by filling the
+   agency's own published AcroForm, pinned to a specific **form edition date**, with an
+   edition-drift monitor that quarantines packages when the agency republishes a form.
+   → [ADR-003](ADR-003-Form-Fidelity)
+
+4. **Household folders are not one trust boundary.** A petitioner and a beneficiary can have
+   adverse interests (abuse, fraud, coercion). Access is per-*person* within a folder, with a
+   silent-exit path. This is a safety requirement, not a permissions nicety.
+   → [ADR-007](ADR-007-Household-Trust-Boundaries)
+
+5. **Azure-native, Apple-native, dual-runtime backend.** .NET 9 for the transactional core and
+   Python for the AI/document runtime, both on Azure Container Apps behind API Management; SwiftUI
+   with a shared Swift Package across iOS/iPadOS/macOS.
+   → [ADR-004](ADR-004-Backend-Runtime), [ADR-005](ADR-005-Compute-Platform)
+
+---
+
+## MVP in one paragraph
+
+A US-based applicant, or a paralegal at a small immigration practice, creates a secure **Virtual
+Applicant Folder**, selects a supported **form package** (MVP: I-130 + I-130A, I-485 + I-864,
+N-400, I-765), photographs their documents with the iPhone camera, and watches the platform
+classify, OCR, and extract fields into a reviewable **Extraction Ledger** where every value carries
+a source citation and a confidence band. Where data is missing or ambiguous, an **AI chat or voice
+interview** asks only the questions the selected forms actually require. Two mechanical counters
+and a **Missing Items** queue drive the applicant to done. A human reviewer approves, and the
+platform generates the filled official PDFs plus a cover index and evidence exhibit set, exported
+to Files, printed, or delivered by secure link. Nothing is auto-filed and nothing is advised.
+
+---
+
+## How to review this document set
+
+- **Architecture Review Board:** read 03 → 05 → 07 → 04, then the ADRs, then 12 and **14**.
+- **Security Review Board:** read 06 → 09 → 10 §10.6, then 12 §12.4, the PIA in 06 §6.11, and **14 §14.3** (the blocking findings are mostly security ones).
+- **Product / Exec:** read 01 → 02 → 11 → 12 → 14 → 13.
+- **Engineering intake:** read 02 → 08 → 07 → 05 → Appendix A.
+
+Every open question is tracked in [12 — Risks & Gap Analysis](12-Risks-and-Gap-Analysis)
+with an owner and a decision-required-by date. There are **no unowned open questions** in this
+revision.
+
+---
+
+## What changed in Rev B
+
+Rev A was reviewed by all 18 discipline SMEs under an instruction to assume it was wrong and find
+where. They raised **41 admissible findings, of which 10 were blocking** — internal contradictions,
+constructs that could not work as written, or safety claims the design did not support. All ten are
+remediated here; five further findings are accepted as residual with named owners.
+
+The most consequential:
+
+| # | Finding | Effect on the design |
+|---|---|---|
+| [B-01](14-SME-Review-and-Sign-Off#b-01--the-voice-interview-cannot-be-guardrailed-the-way-the-deliverable-claims) | Voice guardrails **cannot** be preventive — our backend is not in the media path | Redesigned to interrupt-and-correct; residual exposure window disclosed as RISK-032; voice gated on CON-1 or cut from MVP |
+| [B-02](14-SME-Review-and-Sign-Off#b-02--the-fieldvalue-unique-index-makes-the-never-overwrite-a-human-rule-unimplementable) | The `FieldValue` index made "never overwrite a human" impossible to implement | Proposal split from authoritative value |
+| [B-04](14-SME-Review-and-Sign-Off#b-04--row-level-security-enforces-tenant-isolation-only-the-deliverable-claims-more) / [B-05](14-SME-Review-and-Sign-Off#b-05--isplatformoperation-is-a-single-boolean-that-disables-the-entire-isolation-model) | RLS enforced tenant only, and carried a boolean that disabled it globally | Folder-scope predicate added; bypass flag deleted; scoped break-glass principal |
+| [B-06](14-SME-Review-and-Sign-Off#b-06--the-processing-zone-writes-to-the-documents-store-breaking-its-own-isolation-claim) | The hostile-input zone had write access to every applicant's documents | Create-only staging container; promotion by a Core-zone service |
+| [B-07](14-SME-Review-and-Sign-Off#b-07--a-fixed-1000-prompt-corpus-with-a-zero-escape-bar-is-an-overfittable-gate) / [B-08](14-SME-Review-and-Sign-Off#b-08--extraction-accuracy-is-measured-on-synthetic-documents-and-reported-as-if-it-were-real) | The two headline quality numbers were unfalsifiable as specified | Held-out corpus the engineers never see; consented real-document evaluation set |
+| [B-09](14-SME-Review-and-Sign-Off#b-09--phase-1-does-not-fit-in-phase-1) | Phase 1 was 17 % short, described as 18 % buffered | Rebaselined: 24 weeks, four packages, +$0.4 M — stated, not absorbed |
+
+Six of the ten blocking findings are the same defect in different clothes: **a control described in
+the confident register of something already built**. That pattern, not any individual bug, is the
+finding behind the findings — see [14 §14.7](14-SME-Review-and-Sign-Off#147-what-this-review-says-about-rev-a).
+
+**Sign-off is conditional.** Eight conditions are attached
+([14 §14.8](14-SME-Review-and-Sign-Off#148-conditions-attached-to-sign-off)); four are Phase-0
+exit blockers. Two disciplines — Agentic AI and Responsible AI — sign conditionally.
+
+---
+
+## Repository conventions
+
+| | |
+|---|---|
+| **Default branch** | `main` |
+| **Source of truth for documentation** | `docs/` on `main` |
+| **Wiki** | A **generated mirror** of `docs/`, published by [`.github/workflows/publish-wiki.yml`](https://github.com/saulpatinojr/Work-Application_Builder/blob/main/.github/workflows/publish-wiki.yml) on every push to `main`. **Do not edit the wiki directly** — edits are overwritten on the next publish. Raise a pull request against `main` instead |
+| **Wiki build** | [`tools/build-wiki.py`](https://github.com/saulpatinojr/Work-Application_Builder/blob/main/tools/build-wiki.py) flattens `docs/` to wiki page names and rewrites every internal link; [`tools/check-wiki-links.py`](https://github.com/saulpatinojr/Work-Application_Builder/blob/main/tools/check-wiki-links.py) fails the workflow on any dead page or anchor |
+
+Run the wiki build locally with:
+
+```bash
+git clone https://github.com/<owner>/<repo>.wiki.git /tmp/wiki
+python3 tools/build-wiki.py . /tmp/wiki
+python3 tools/check-wiki-links.py /tmp/wiki
+```
