@@ -62,7 +62,7 @@ one program definition.
 | [Appendix A](Appendix-A-Backlog) | Full epic → feature → story backlog with story points |
 | [Appendix B](Appendix-B-Traceability) | Requirements traceability matrix (requirement → design → test → control) |
 | [Appendix C](Appendix-C-Glossary) | Glossary and controlled vocabulary |
-| [ADRs](ADR-Index) | Architecture Decision Records ADR-001 … ADR-012 |
+| [ADRs](ADR-Index) | Architecture Decision Records ADR-001 … ADR-015 |
 
 ---
 
@@ -157,8 +157,8 @@ exit blockers. Two disciplines — Agentic AI and Responsible AI — sign condit
 
 | Path | Contents | Status |
 |---|---|---|
-| [`apps/packages/ApertureKit`](https://github.com/saulpatinojr/PEN-lapluma_app/tree/main/apps/packages/ApertureKit) | Shared Swift package: domain types, API client + stub, design system | **Builds; 39 tests pass** |
-| [`apps/ios/ApertureApp`](https://github.com/saulpatinojr/PEN-lapluma_app/tree/main/apps/ios/ApertureApp) | iOS applicant app, screens S-01…S-15, plus [`ApertureApp.xcodeproj`](https://github.com/saulpatinojr/PEN-lapluma_app/tree/main/apps/ios/ApertureApp.xcodeproj) | **Built and XCUITest-verified on iPhone Simulator** |
+| [`apps/packages/ApertureKit`](https://github.com/HybridCloudWorks/PEN-lapluma_app/tree/main/apps/packages/ApertureKit) | Shared Swift package: domain types, API client + stub, design system | **Builds; 39 tests pass** |
+| [`apps/ios/ApertureApp`](https://github.com/HybridCloudWorks/PEN-lapluma_app/tree/main/apps/ios/ApertureApp) | iOS applicant app, screens S-01…S-15, plus [`ApertureApp.xcodeproj`](https://github.com/HybridCloudWorks/PEN-lapluma_app/tree/main/apps/ios/ApertureApp.xcodeproj) | **Built and XCUITest-verified on iPhone Simulator** |
 
 > **Verified August 2, 2026 with Xcode 26.6:** the package builds and its 39 Swift
 > Testing cases pass; the app builds for an iPhone 17 simulator, launches, completes
@@ -182,10 +182,10 @@ exit blockers. Two disciplines — Agentic AI and Responsible AI — sign condit
 > The shared extraction-safety boundary drops unanchored engine claims, forces ambiguous
 > dates and instruction-like content into explicit review, and preserves original-script
 > names beside any transliteration.
-> See [`apps/ios/ApertureApp/README.md`](https://github.com/saulpatinojr/PEN-lapluma_app/blob/main/apps/ios/ApertureApp/README.md) for the exact
+> See [`apps/ios/ApertureApp/README.md`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/apps/ios/ApertureApp/README.md) for the exact
 > verification commands, remaining stubs, and invariants the types enforce.
 > Mobile configuration and external dependencies are tracked in
-> [`MOBILE_IMPLEMENTATION_LEDGER.md`](https://github.com/saulpatinojr/PEN-lapluma_app/blob/main/MOBILE_IMPLEMENTATION_LEDGER.md).
+> [`MOBILE_IMPLEMENTATION_LEDGER.md`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/MOBILE_IMPLEMENTATION_LEDGER.md).
 >
 > `tools/check-swift-static.py` remains a separate source-policy gate for delimiter
 > balance, banned APIs, forbidden third-party SDKs, and localisation key parity.
@@ -201,8 +201,8 @@ scaffolded.
 |---|---|
 | **Default branch** | `main` |
 | **Source of truth for documentation** | `docs/` on `main` |
-| **Wiki** | A **generated mirror** of `docs/`, published by [`.github/workflows/publish-wiki.yml`](https://github.com/saulpatinojr/PEN-lapluma_app/blob/main/.github/workflows/publish-wiki.yml) on every push to `main`. **Do not edit the wiki directly** — edits are overwritten on the next publish. Raise a pull request against `main` instead |
-| **Wiki build** | [`tools/build-wiki.py`](https://github.com/saulpatinojr/PEN-lapluma_app/blob/main/tools/build-wiki.py) flattens `docs/` to wiki page names and rewrites every internal link; [`tools/check-wiki-links.py`](https://github.com/saulpatinojr/PEN-lapluma_app/blob/main/tools/check-wiki-links.py) fails the workflow on any dead page or anchor |
+| **Wiki** | A **generated mirror** of `docs/`, published by [`.github/workflows/publish-wiki.yml`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/.github/workflows/publish-wiki.yml) on every push to `main`. **Do not edit the wiki directly** — edits are overwritten on the next publish. Raise a pull request against `main` instead |
+| **Wiki build** | [`tools/build-wiki.py`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/tools/build-wiki.py) flattens `docs/` to wiki page names and rewrites every internal link; [`tools/check-wiki-links.py`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/tools/check-wiki-links.py) fails the workflow on any dead page or anchor |
 
 Run the wiki build locally with:
 
