@@ -21,9 +21,9 @@ mind produces a new ADR that supersedes it.
 | [ADR-010](ADR-010-Confidence-Banding) | Three confidence bands from measurable signals, never model self-report | Accepted | — |
 | [ADR-011](ADR-011-Passkeys-No-SMS) | Passkeys primary; SMS never offered as a factor | Accepted | — |
 | [ADR-012](ADR-012-No-Third-Party-Client-SDKs) | No third-party SDKs in the client | Accepted | — |
-| [ADR-013](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/docs/adr/ADR-013-alpha-02-platform-boundaries.md) | Alpha 0.2 platform and form-processing boundaries | Accepted | Clarifies ADR-003–009 |
-| [ADR-014](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/docs/adr/ADR-014-delivery-anchored-retention.md) | Delivery-anchored case retention | Proposed | Pending approval to supersede conflicting retention rules |
-| [ADR-015](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/docs/adr/ADR-015-lapluma-name-and-repository-boundary.md) | LaPluma identity and two-repository boundary | Accepted | — |
+| [ADR-013](ADR-013-Alpha-02-Platform-Boundaries) | Alpha 0.2 platform and form-processing boundaries | Accepted | Clarifies ADR-003–009 |
+| [ADR-014](ADR-014-Delivery-Anchored-Retention) | Delivery-anchored case retention | Proposed | Pending approval to supersede conflicting retention rules |
+| [ADR-015](ADR-015-LaPluma-Name-And-Repository-Boundary) | LaPluma identity and two-repository boundary | Accepted | — |
 
 ## Template
 

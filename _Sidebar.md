@@ -41,6 +41,9 @@
 * [010 Confidence Banding](ADR-010-Confidence-Banding)
 * [011 Passkeys, No SMS](ADR-011-Passkeys-No-SMS)
 * [012 No 3rd-Party SDKs](ADR-012-No-Third-Party-Client-SDKs)
+* [013 Alpha 0.2 Boundaries](ADR-013-Alpha-02-Platform-Boundaries)
+* [014 Delivery-Anchored Retention](ADR-014-Delivery-Anchored-Retention)
+* [015 LaPluma Name & Repo Boundary](ADR-015-LaPluma-Name-And-Repository-Boundary)
 
 **Appendices**
 * [A — Backlog](Appendix-A-Backlog)
