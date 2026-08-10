@@ -1,4 +1,4 @@
-### Aperture — Solution Definition
+### LaPluma — Solution Definition
 **Rev B** · conditionally signed off
 
 **[Home](Home)**
