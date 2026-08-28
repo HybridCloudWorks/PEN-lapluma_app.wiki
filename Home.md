@@ -3,6 +3,10 @@
 > ℹ️ **Generated page.** This wiki mirrors `docs/` on the `main` branch of the repository. Edits made here are overwritten on the next publish — raise a pull request against `main` instead.
 
 
+> **Architecture requirement:** Every feature or behavior change must update
+> [`ARCH-HANDOFF.md`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/ARCH-HANDOFF.md) in the same pull request with the implemented app behavior,
+> expected cloud contract, and any security, tenancy, data, API, or migration impact.
+
 **Codename:** Aperture
 **Product name:** LaPluma
 **Document class:** Enterprise Solution Definition (ESD) — **Rev B**
@@ -63,7 +67,7 @@ one program definition.
 | [Appendix A](Appendix-A-Backlog) | Full epic → feature → story backlog with story points |
 | [Appendix B](Appendix-B-Traceability) | Requirements traceability matrix (requirement → design → test → control) |
 | [Appendix C](Appendix-C-Glossary) | Glossary and controlled vocabulary |
-| [ADRs](ADR-Index) | Architecture Decision Records ADR-001 … ADR-015 |
+| [ADRs](ADR-Index) | Architecture Decision Records ADR-001 … ADR-018 |
 
 ---
 

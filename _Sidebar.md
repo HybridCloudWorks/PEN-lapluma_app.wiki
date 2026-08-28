@@ -44,6 +44,9 @@
 * [013 Alpha 0.2 Boundaries](ADR-013-Alpha-02-Platform-Boundaries)
 * [014 Delivery-Anchored Retention](ADR-014-Delivery-Anchored-Retention)
 * [015 LaPluma Name & Repo Boundary](ADR-015-LaPluma-Name-And-Repository-Boundary)
+* [016 Role-Adaptive Boundaries](ADR-016-Role-Adaptive-Platform-Boundaries)
+* [017 Isolated Demo Tenancy](ADR-017-Isolated-Demo-Tenancy)
+* [018 Public Evidence Relay](ADR-018-Public-Evidence-Relay-Capability)
 
 **Appendices**
 * [A — Backlog](Appendix-A-Backlog)

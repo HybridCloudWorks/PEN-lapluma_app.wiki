@@ -24,6 +24,9 @@ mind produces a new ADR that supersedes it.
 | [ADR-013](ADR-013-Alpha-02-Platform-Boundaries) | Alpha 0.2 platform and form-processing boundaries | Accepted | Clarifies ADR-003–009 |
 | [ADR-014](ADR-014-Delivery-Anchored-Retention) | Delivery-anchored case retention | Proposed | Pending approval to supersede conflicting retention rules |
 | [ADR-015](ADR-015-LaPluma-Name-And-Repository-Boundary) | LaPluma identity and two-repository boundary | Accepted | — |
+| [ADR-016](ADR-016-Role-Adaptive-Platform-Boundaries) | Role-adaptive platform boundaries | Accepted | — |
+| [ADR-017](ADR-017-Isolated-Demo-Tenancy) | Isolated demo tenancy | Accepted | — |
+| [ADR-018](ADR-018-Public-Evidence-Relay-Capability) | Public evidence relay as an upload-only capability | Accepted | — |
 
 ## Template
 
