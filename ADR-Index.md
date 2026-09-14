@@ -13,8 +13,8 @@ mind produces a new ADR that supersedes it.
 | [ADR-002](ADR-002-No-E-Filing) | No electronic filing | Accepted | — |
 | [ADR-003](ADR-003-Form-Fidelity) | Fill the agency's own AcroForm; never redraw a form | Accepted | — |
 | [ADR-004](ADR-004-Backend-Runtime) | .NET 9 for the core, Python for the AI and processing planes | Accepted | — |
-| [ADR-005](ADR-005-Compute-Platform) | Azure Container Apps, not AKS | Accepted | — |
-| [ADR-006](ADR-006-Polyglot-Persistence) | Azure SQL as the only system of record; Cosmos for derived data | Accepted | — |
+| [ADR-005](ADR-005-Compute-Platform) | Azure Container Apps, not AKS | Superseded target | ADR-019 |
+| [ADR-006](ADR-006-Polyglot-Persistence) | Azure SQL as the only system of record; Cosmos for derived data | Superseded target | ADR-019 |
 | [ADR-007](ADR-007-Household-Trust-Boundaries) | Per-person trust boundaries within a folder | Accepted | — |
 | [ADR-008](ADR-008-Agent-Capability-Boundary) | Untrusted-reading agents hold no tools | Accepted | — |
 | [ADR-009](ADR-009-Durable-Orchestration) | Durable workflow orchestration, not an LLM planner | Accepted | — |
@@ -27,6 +27,7 @@ mind produces a new ADR that supersedes it.
 | [ADR-016](ADR-016-Role-Adaptive-Platform-Boundaries) | Role-adaptive platform boundaries | Accepted | — |
 | [ADR-017](ADR-017-Isolated-Demo-Tenancy) | Isolated demo tenancy | Accepted | — |
 | [ADR-018](ADR-018-Public-Evidence-Relay-Capability) | Public evidence relay as an upload-only capability | Accepted | — |
+| [ADR-019](ADR-019-Lean-GCP-Document-Library) | Lean GCP and reusable Document Library | Accepted target; implementation planned | Supersedes ADR-005/006 placement and conflicting cloud assumptions |
 
 ## Template
 

@@ -29,6 +29,7 @@
 * [08 UX Design](08-UX-Design)
 
 **[ADRs](ADR-Index)**
+* [019 Approved GCP and Document Library](ADR-019-Lean-GCP-Document-Library)
 * [001 Scrivener Boundary](ADR-001-Scrivener-Boundary)
 * [002 No E-Filing](ADR-002-No-E-Filing)
 * [003 Form Fidelity](ADR-003-Form-Fidelity)

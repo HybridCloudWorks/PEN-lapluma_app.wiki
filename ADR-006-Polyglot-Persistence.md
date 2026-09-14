@@ -3,6 +3,9 @@
 > ℹ️ **Generated page.** This wiki mirrors `docs/` on the `main` branch of the repository. Edits made here are overwritten on the next publish — raise a pull request against `main` instead.
 
 
+**Superseded target (2026-09-13):** [ADR-019](ADR-019-Lean-GCP-Document-Library) replaces the cloud/database placement below. Historical rationale is retained; migration is still planned.
+
+
 **Status:** Accepted · **Date:** 2026-08-01
 **Deciders:** Chief Data Officer (arbitrating), Principal Data Architect, Lead Backend Architect
 **Related:** [C-18](00-Design-Authority-Record#c-18--cosmos-db-and-azure-sql-both-in-mvp-is-premature-complexity)
