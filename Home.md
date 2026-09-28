@@ -213,7 +213,7 @@ scaffolded.
 |---|---|
 | **Default branch** | `main` |
 | **Source of truth for documentation** | `docs/` on `main` |
-| **Review and implementation tracking** | [`CODE_REVIEW.md`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/CODE_REVIEW.md), [`TODO.md`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/TODO.md), [`REVIEW.md`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/REVIEW.md), and [`MOBILE_IMPLEMENTATION_LEDGER.md`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/MOBILE_IMPLEMENTATION_LEDGER.md) |
+| **Review and implementation tracking** | [GitHub Work Board](https://github.com/orgs/HybridCloudWorks/projects/3), [`CODE_REVIEW.md`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/CODE_REVIEW.md), [`REVIEW.md`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/REVIEW.md), and [`MOBILE_IMPLEMENTATION_LEDGER.md`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/MOBILE_IMPLEMENTATION_LEDGER.md) |
 | **Wiki** | A **generated mirror** of `docs/`, published by [`.github/workflows/publish-wiki.yml`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/.github/workflows/publish-wiki.yml) on every push to `main`. **Do not edit the wiki directly** — edits are overwritten on the next publish. Raise a pull request against `main` instead |
 | **Wiki build** | [`tools/build-wiki.py`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/tools/build-wiki.py) flattens `docs/` to wiki page names and rewrites every internal link; [`tools/check-wiki-links.py`](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/tools/check-wiki-links.py) fails the workflow on any dead page or anchor |
 
